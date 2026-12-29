@@ -1,0 +1,292 @@
+import type { CharacterConfig, CharacterId } from "@/types/character";
+import { UNIFORM_PALETTE } from "./crowd";
+import { STORY_CONFIG } from "./story";
+
+/**
+ * Reusable character registry for all Phase 1 memories.
+ * Skin tones, hairstyles, clothing, names, and reference photo URLs are
+ * intentionally centralized here so real reference details can be applied later.
+ *
+ * NOTE: Keep the boy's name configurable until confirmed.
+ * Student school uniform: maroon shirt with tightly spaced black micro-checks
+ * and beige/khaki uniform bottoms.
+ */
+export const CHARACTERS: Record<CharacterId, CharacterConfig> = {
+  boy: {
+    id: "boy",
+    name: STORY_CONFIG.boyRealName,
+    displayLabel: STORY_CONFIG.boyRealName || "The Boy",
+    shortLabel: STORY_CONFIG.boyRealName || "Him",
+    role: "Protagonist (your friend)",
+    gender: "boy",
+    appearance: {
+      skinTone: "#c68e63",
+      hairColor: "#1d1815",
+      hairStyle: "shortParted",
+      shirtColor: UNIFORM_PALETTE.shirtBase,
+      bottomColor: UNIFORM_PALETTE.bottomKhaki,
+      shoeColor: UNIFORM_PALETTE.shoeBlack,
+      accentColor: "#3b2416",
+    },
+  },
+  song: {
+    id: "song",
+    name: "Her",
+    displayLabel: "Her",
+    shortLabel: "Her",
+    role: "Birthday protagonist",
+    gender: "girl",
+    appearance: {
+      skinTone: "#d29d72",
+      hairColor: "#1a1412",
+      hairStyle: "twinBraids",
+      ribbonColor: "#d95b6c",
+      shirtColor: UNIFORM_PALETTE.shirtBase,
+      bottomColor: UNIFORM_PALETTE.bottomKhaki,
+      shoeColor: UNIFORM_PALETTE.shoeBlack,
+      accentColor: "#c8475a",
+      bindiColor: "#b82c38",
+    },
+    costumes: {
+      // Scene 03 — White frock is a confirmed, essential detail.
+      // Wings and halo remain configurable pending confirmation.
+      whiteAngelFrock: {
+        dressColor: "#fbfaf6",
+        trimColor: "#e6c989",
+        showWings: true,
+        showHalo: true,
+      },
+      // Scene 06 — Placeholder festive costume (actual annual day costume pending).
+      // Intentionally distinct from the white angel frock.
+      annualDayCostume: {
+        primaryColor: "#c85b3a",
+        secondaryColor: "#e5a93c",
+        accentColor: "#2e6f63",
+        note: "Configurable placeholder — replace once the actual 1st standard annual day costume is confirmed.",
+      },
+      // Scene 12 — Placeholder coloured dress (exact colour & design pending).
+      colouredDress: {
+        primaryColor: "#c86d7d",
+        secondaryColor: "#f2d6c9",
+        pattern: "ribbon",
+        note: "Configurable placeholder — replace once Song's actual 3rd standard coloured dress is confirmed.",
+      },
+    },
+  },
+  introGirl: {
+    id: "introGirl",
+    name: "",
+    displayLabel: "Friend",
+    shortLabel: "Girl",
+    role: "Girl classmate who introduced them",
+    gender: "girl",
+    appearance: {
+      skinTone: "#be8359",
+      hairColor: "#1c1714",
+      hairStyle: "ponytail",
+      ribbonColor: "#3f7a9e",
+      shirtColor: UNIFORM_PALETTE.shirtBase,
+      bottomColor: UNIFORM_PALETTE.bottomKhaki,
+      shoeColor: UNIFORM_PALETTE.shoeBlack,
+      bindiColor: "#a63038",
+    },
+  },
+  otherBoy: {
+    id: "otherBoy",
+    name: "",
+    displayLabel: "Benchmate",
+    shortLabel: "Friend",
+    role: "Fourth child in the UKG gang of four",
+    gender: "boy",
+    appearance: {
+      skinTone: "#b77e54",
+      hairColor: "#181412",
+      hairStyle: "curlyShort",
+      shirtColor: UNIFORM_PALETTE.shirtBase,
+      bottomColor: UNIFORM_PALETTE.bottomKhaki,
+      shoeColor: UNIFORM_PALETTE.shoeBlack,
+      accentColor: "#3b2416",
+    },
+  },
+  bestFriend: {
+    id: "bestFriend",
+    name: "",
+    displayLabel: "Best Friend",
+    shortLabel: "Best Friend",
+    role: "Childhood best friend from before school (Section B)",
+    gender: "boy",
+    appearance: {
+      skinTone: "#c2875b",
+      hairColor: "#1c1714",
+      hairStyle: "neatParted",
+      shirtColor: UNIFORM_PALETTE.shirtBase,
+      bottomColor: UNIFORM_PALETTE.bottomKhaki,
+      shoeColor: UNIFORM_PALETTE.shoeBlack,
+      accentColor: "#3b2416",
+    },
+  },
+  mother: {
+    id: "mother",
+    name: "",
+    displayLabel: "Mom",
+    shortLabel: "Mom",
+    role: "The boy's mother",
+    gender: "woman",
+    isAdult: true,
+    appearance: {
+      skinTone: "#c88f65",
+      hairColor: "#1a1512",
+      hairStyle: "adultSareeBun",
+      shirtColor: "#7e3b4e",
+      bottomColor: "#c28d3b",
+      shoeColor: "#3b281c",
+      accentColor: "#e6c373",
+      bindiColor: "#9c202a",
+    },
+  },
+  father: {
+    id: "father",
+    name: "",
+    displayLabel: "Dad",
+    shortLabel: "Dad",
+    role: "The boy's father",
+    gender: "man",
+    isAdult: true,
+    appearance: {
+      skinTone: "#b67c52",
+      hairColor: "#241f1c",
+      hairStyle: "adultShort",
+      shirtColor: "#e4e7ec",
+      bottomColor: "#343b46",
+      shoeColor: "#241b15",
+      mustache: true,
+    },
+  },
+  teacher: {
+    id: "teacher",
+    name: "",
+    displayLabel: "Teacher",
+    shortLabel: "Teacher",
+    role: "Primary school teacher",
+    gender: "woman",
+    isAdult: true,
+    appearance: {
+      skinTone: "#be865c",
+      hairColor: "#221c19",
+      hairStyle: "adultSareeBun",
+      shirtColor: "#2f645b",
+      bottomColor: "#d9b066",
+      shoeColor: "#3a291f",
+      accentColor: "#e6d2a2",
+      bindiColor: "#9c2329",
+      glasses: true,
+    },
+  },
+  friendsFather: {
+    id: "friendsFather",
+    name: "",
+    displayLabel: "Friend's Dad",
+    shortLabel: "Uncle",
+    role: "Friend's father who took him to annual day",
+    gender: "man",
+    isAdult: true,
+    appearance: {
+      skinTone: "#ad744a",
+      hairColor: "#1f1b18",
+      hairStyle: "adultShort",
+      shirtColor: "#c6d3df",
+      bottomColor: "#3a3632",
+      shoeColor: "#261d17",
+      mustache: true,
+    },
+  },
+  friendsMother: {
+    id: "friendsMother",
+    name: "",
+    displayLabel: "Friend's Mom",
+    shortLabel: "Aunty",
+    role: "Friend's mother who took him to annual day",
+    gender: "woman",
+    isAdult: true,
+    appearance: {
+      skinTone: "#bc8258",
+      hairColor: "#1f1916",
+      hairStyle: "adultSareeBun",
+      shirtColor: "#48598a",
+      bottomColor: "#d39b57",
+      shoeColor: "#36251b",
+      bindiColor: "#a2232c",
+    },
+  },
+  studentA: {
+    id: "studentA",
+    name: "",
+    displayLabel: "Classmate",
+    shortLabel: "Classmate",
+    role: "Supporting student",
+    gender: "girl",
+    appearance: {
+      skinTone: "#c48a60",
+      hairColor: "#1c1614",
+      hairStyle: "bobCut",
+      ribbonColor: "#d2963a",
+      shirtColor: UNIFORM_PALETTE.shirtBase,
+      bottomColor: UNIFORM_PALETTE.bottomKhaki,
+      shoeColor: UNIFORM_PALETTE.shoeBlack,
+    },
+  },
+  studentB: {
+    id: "studentB",
+    name: "",
+    displayLabel: "Classmate",
+    shortLabel: "Classmate",
+    role: "Supporting student",
+    gender: "boy",
+    appearance: {
+      skinTone: "#a87048",
+      hairColor: "#191513",
+      hairStyle: "shortParted",
+      shirtColor: UNIFORM_PALETTE.shirtBase,
+      bottomColor: UNIFORM_PALETTE.bottomKhaki,
+      shoeColor: UNIFORM_PALETTE.shoeBlack,
+    },
+  },
+  studentC: {
+    id: "studentC",
+    name: "",
+    displayLabel: "Classmate",
+    shortLabel: "Classmate",
+    role: "Supporting student",
+    gender: "girl",
+    appearance: {
+      skinTone: "#cb956b",
+      hairColor: "#1a1512",
+      hairStyle: "twinBraids",
+      ribbonColor: "#54825c",
+      shirtColor: UNIFORM_PALETTE.shirtBase,
+      bottomColor: UNIFORM_PALETTE.bottomKhaki,
+      shoeColor: UNIFORM_PALETTE.shoeBlack,
+    },
+  },
+  studentD: {
+    id: "studentD",
+    name: "",
+    displayLabel: "Classmate",
+    shortLabel: "Classmate",
+    role: "Supporting student",
+    gender: "boy",
+    appearance: {
+      skinTone: "#be865c",
+      hairColor: "#1a1512",
+      hairStyle: "curlyShort",
+      shirtColor: UNIFORM_PALETTE.shirtBase,
+      bottomColor: UNIFORM_PALETTE.bottomKhaki,
+      shoeColor: UNIFORM_PALETTE.shoeBlack,
+    },
+  },
+};
+
+export function getCharacterDisplayName(id: CharacterId): string {
+  const c = CHARACTERS[id];
+  return c.name || c.displayLabel;
+}
